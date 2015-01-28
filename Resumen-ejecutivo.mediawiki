@@ -1,0 +1,55 @@
+En nuestro país es escasa la innovación tecnológica en materia ferroviaria. En cuanto a los sistemas de señalización todos ellos fueron implementados tomando soluciones de otros países.
+
+La falla más grave ha sido la escasa seguridad que estos sistemas brindan ante situaciones no contempladas en sus países de origen: robo de cables de señalización, vandalismo, depredación por parte de los concesionarios, etc.
+
+Nuestro país requiere un sistema confiable, económico y de bajo mantenimiento, que permita operar bajo condiciones climáticas adversas y que impida o al menos dificulte el vandalismo o el robo.
+
+Mi solución consiste en un sistema inalámbrico basado en el estándar IEEE 802.16, con codificación basada en el algoritmo Serpent, que está bajo licencia GNU.
+
+El hardware podría probarse utilizando la tecnología que provee Arduino, y el software podría escribirse en algún lenguaje bajo licencia GNU, como GCC.
+
+Para las pruebas de software se utilizará una computadora con Linux como sistema operativo, posiblemente alguna distribución de Ubuntu.
+
+==Propósito general==
+
+Brindar un sistema de señalización confiable, de bajo costo, estandarizado para todas las líneas feroviarias del país y escalable. Opcionalmente, exportable a otros países.
+
+==Objetivos==
+
+* Englobar el sistema bajo la licencia Creative Commons Atribución - Compartir Igual 3.0.
+* Realizar las pruebas del prototipo en un ramal cerrado al tránsito general pero en condiciones de correr trenes especiales de prueba, o al menos autovías o zorras.
+* Crear una solución integral, sencilla, flexible, de bajo costo y que pueda desarrollarse íntegramente en nuestro país, sin necesidad de importar ningún elemento.
+* Eliminar los errores humanos de la operación ferroviaria.
+* Implementar el sistema en toda la red ferroviaria nacional.
+* Exportar esta tecnología a otros países.
+* Establecer un protocolo para el reciclado de todos los componentes.
+
+==El escenario actual==
+
+Nuestro país cuenta con una señalización adaptada de normas extranjeras consistente en varios sistemas distintos entre sí. Tenemos el sistema más antiguo, basado en elementos electromecánicos como los semáforos de brazo y los aparatos de bloqueo Staff; sistemas un poco más adelantados como el SEAL, etcétera. También existen mecanismos de seguridad como el ATP y el ATS.
+
+El primer problema radica en que todos ellos consisten en soluciones aisladas, anacrónicas y que no permiten su operación en conjunto en forma sencilla y escalable.
+
+El segundo problema está en la vetustez de los equipos, el vandalismo y la simple destrucción por los mismos concesionarios de las líneas férreas (casos emblemáticos como TBA, Ferrobaires y ALL son más que conocidos).
+
+Para paliar esta situación es necesario introducir una solución que nos permita, a bajo costo y con una intervención mínima sobre el material rodante, mejorar cualitativamente la seguridad en todas nuestras líneas.
+
+==Primera aproximación==
+
+En la primera prueba de concepto sería deseable contar con una extensión considerable de tendido férreo que esté cerrado al tráfico ferroviario normal, pero que esté en condiciones operativas. Es por eso que escogí el ramal 8 del Ferrocarril General Bartolomé Mitre, en la sección comprendida entre las estaciones Vagues y San Antonio de Areco, la cual está actualmente en custodia de una asociación sin fines de lucro que mantiene en condiciones la traza, circulando en zorras y autovías.
+
+===Comunicación a distancia===
+
+Es trivial aclarar que una red puramente basada en el estándar IEEE 802.11 sería prácticamente inútil para las comunicaciones entre dos puntos lejanos (por ejemplo, dos estaciones o un tren y una estación lejana).
+
+Como primera aproximación, para una temprana prueba de concepto, creo conveniente adoptar el estándar IEEE 802.16 en el cual se basa la tecnología WiMAX, de probada eficacia en situaciones adversas -como el huracán Katrina y otros desastres naturales-.
+
+Uno de los desafíos más grandes del proyecto es lograr que exista comunicación con todos los elementos interactivos, aun los que estén dentro de túneles o enterrados bajo el balasto. En el primer caso considero necesario establecer equipos WDS, de modo de crear una suerte de "repetidores" que sirvan de enlace entre ambos extremos. En el segundo caso bastará con una antena conectada al mismo, convenientemente protegida1.
+
+===Preparación del escenario para la prueba de concepto===
+
+El Ferrocarril General Bartolomé Mitre en su ramales 7 y 8 brinda el escenario perfecto para lanzar las primeras pruebas de concepto con los prototipos de terminales y transceptores ya desarrollados. Cuenta con una infraestructura de vía que en general se encuentra en condiciones de circulación con material rodante liviano. Además, su aislamiento y reducidas interferencias con autopistas, rutas y calles en pasos a nivel permite operar en etapas de pruebas sin riesgos tanto para propios como para terceros.
+
+==Notas al pie==
+
+1: Nótese que si la protección consiste en un gabinete metálico mallado o enrejado se producirá el efecto de jaula de Faraday, a menos que la misma jaula funcione como elemento irradiante.
